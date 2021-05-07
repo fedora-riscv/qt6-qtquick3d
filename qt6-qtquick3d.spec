@@ -2,7 +2,7 @@
 
 Summary: Qt6 - Quick3D Libraries and utilities
 Name:    qt6-%{qt_module}
-Version: 6.0.3
+Version: 6.1.0
 Release: 1%{?dist}
 
 # See LICENSE.GPL LICENSE.LGPL LGPL_EXCEPTION.txt, for details
@@ -11,6 +11,8 @@ License: GPLv3 with exceptions
 Url:     http://www.qt.io
 %global majmin %(echo %{version} | cut -d. -f1-2)
 Source0: https://download.qt.io/official_releases/qt/%{majmin}/%{version}/submodules/%{qt_module}-everywhere-src-%{version}.tar.xz
+
+Patch0:  qtquick3d-fix-build-with-gcc11.patch
 
 BuildRequires: cmake
 BuildRequires: gcc-c++
@@ -103,6 +105,8 @@ popd
 %{_qt6_libdir}/libQt6Quick3DAssetImport.so.6*
 %{_qt6_libdir}/libQt6Quick3DRuntimeRender.so.6*
 %{_qt6_libdir}/libQt6Quick3DUtils.so.6*
+%{_qt6_libdir}/libQt6Quick3DIblBaker.so.6*
+%{_qt6_libdir}/libQt6Quick3DParticles.so.6*
 %dir %{_qt6_qmldir}/QtQuick3D/
 %{_qt6_qmldir}/QtQuick3D/
 %{_qt6_plugindir}/assetimporters/*.so
@@ -118,8 +122,14 @@ popd
 %{_qt6_datadir}/modules/*.json
 %{_qt6_includedir}/QtQuick3D/
 %{_qt6_includedir}/QtQuick3DAssetImport/
+%{_qt6_includedir}/QtQuick3DIblBaker
+%{_qt6_includedir}/QtQuick3DParticles
 %{_qt6_includedir}/QtQuick3DRuntimeRender/
 %{_qt6_includedir}/QtQuick3DUtils/
+%dir %{_qt6_libdir}/cmake/Qt6Quick3DIblBaker
+%{_qt6_libdir}/cmake/Qt6Quick3DIblBaker/*.cmake
+%dir %{_qt6_libdir}/cmake/Qt6Quick3DParticles
+%{_qt6_libdir}/cmake/Qt6Quick3DParticles/*.cmake
 %{_qt6_libdir}/cmake/Qt6/FindWrapQuick3DAssimp.cmake
 %{_qt6_libdir}/cmake/Qt6BuildInternals/StandaloneTests/QtQuick3DTestsConfig.cmake
 %{_qt6_libdir}/cmake/Qt6Qml/QmlPlugins/*.cmake
@@ -141,6 +151,10 @@ popd
 %{_qt6_libdir}/libQt6Quick3DRuntimeRender.so
 %{_qt6_libdir}/libQt6Quick3DUtils.prl
 %{_qt6_libdir}/libQt6Quick3DUtils.so
+%{_qt6_libdir}/libQt6Quick3DIblBaker.prl
+%{_qt6_libdir}/libQt6Quick3DIblBaker.so
+%{_qt6_libdir}/libQt6Quick3DParticles.prl
+%{_qt6_libdir}/libQt6Quick3DParticles.so
 %{_qt6_libdir}/metatypes/qt6*_metatypes.json
 
 %ifnarch s390x
@@ -151,6 +165,9 @@ popd
 %endif
 
 %changelog
+* Thu May 06 2021 Jan Grulich <jgrulich@redhat.com> - 6.1.0-1
+- 6.1.0
+
 * Mon Apr 05 2021 Jan Grulich <jgrulich@redhat.com> - 6.0.3-1
 - 6.0.3
 
