@@ -1,5 +1,8 @@
 %global qt_module qtquick3d
 
+# FIXME: there is a build failure on s390x
+ExcludeArch: s390x
+
 Summary: Qt6 - Quick3D Libraries and utilities
 Name:    qt6-%{qt_module}
 Version: 6.1.0
