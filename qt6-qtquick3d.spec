@@ -5,7 +5,7 @@ ExcludeArch: s390x
 
 Summary: Qt6 - Quick3D Libraries and utilities
 Name:    qt6-%{qt_module}
-Version: 6.1.0
+Version: 6.1.1
 Release: 1%{?dist}
 
 # See LICENSE.GPL LICENSE.LGPL LGPL_EXCEPTION.txt, for details
@@ -168,6 +168,9 @@ popd
 %endif
 
 %changelog
+* Mon Jun 07 2021 Jan Grulich <jgrulich@redhat.com> - 6.1.1-1
+- 6.1.1
+
 * Thu May 06 2021 Jan Grulich <jgrulich@redhat.com> - 6.1.0-1
 - 6.1.0
 
