@@ -6,7 +6,7 @@ ExcludeArch: s390x
 
 %global unstable 1
 %if 0%{unstable}
-%global prerelease rc
+%global prerelease rc2
 %endif
 
 Summary: Qt6 - Quick3D Libraries and utilities
@@ -200,6 +200,9 @@ popd
 %endif
 
 %changelog
+* Mon Sep 27 2021 Jan Grulich <jgrulich@redhat.com> - 6.2.0~rc2-1
+- 6.2.0 - rc2
+
 * Sat Sep 18 2021 Jan Grulich <jgrulich@redhat.com> - 6.2.0~rc-1
 - 6.2.0 - rc
 
