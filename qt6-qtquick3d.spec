@@ -1,6 +1,3 @@
-# FIXME: qt6-qtdeclarative doesn't build on S390x
-# BUG: https://bugreports.qt.io/browse/QTBUG-93101
-ExcludeArch: s390x
 
 %global qt_module qtquick3d
 
@@ -12,7 +9,7 @@ ExcludeArch: s390x
 Summary: Qt6 - Quick3D Libraries and utilities
 Name:    qt6-%{qt_module}
 Version: 6.2.3
-Release: 1%{?dist}
+Release: 2%{?dist}
 
 # See LICENSE.GPL LICENSE.LGPL LGPL_EXCEPTION.txt, for details
 # See also http://doc.qt.io/qt-5/licensing.html
@@ -200,6 +197,9 @@ popd
 %endif
 
 %changelog
+* Fri Feb 25 2022 Jan Grulich <jgrulich@redhat.com> - 6.2.3-2
+- Enable s390x builds
+
 * Mon Jan 31 2022 Jan Grulich <jgrulich@redhat.com> - 6.2.3-1
 - 6.2.3
 
