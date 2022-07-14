@@ -10,8 +10,8 @@
 
 Summary: Qt6 - Quick3D Libraries and utilities
 Name:    qt6-%{qt_module}
-Version: 6.3.0
-Release: 2%{?dist}
+Version: 6.3.1
+Release: 1%{?dist}
 
 # See LICENSE.GPL LICENSE.LGPL LGPL_EXCEPTION.txt, for details
 # See also http://doc.qt.io/qt-5/licensing.html
@@ -58,7 +58,7 @@ Requires: qt6-qtdeclarative-devel%{?_isa}
 %package examples
 Summary: Programming examples for %{name}
 Requires: %{name}%{?_isa} = %{version}-%{release}
-BuildRequires: qt6-qtquick3d-devel >= %{version}
+# BuildRequires: qt6-qtquick3d-devel >= %{version}
 %description examples
 %{summary}.
 %endif
@@ -224,6 +224,9 @@ popd
 %endif
 
 %changelog
+* Wed Jul 13 2022 Jan Grulich <jgrulich@redhat.com> - 6.3.1-1
+- 6.3.1
+
 * Wed May 25 2022 Jan Grulich <jgrulich@redhat.com> - 6.3.0-2
 - Enable examples
 
