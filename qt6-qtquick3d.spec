@@ -214,6 +214,7 @@ popd
 %{_qt6_libdir}/libQt6Quick3DParticleEffects.so
 %{_qt6_libdir}/metatypes/qt6*_metatypes.json
 %{_qt6_plugindir}/qmltooling/libqmldbg_quick3dprofiler.so
+%{_qt6_libdir}/pkgconfig/*.pc
 
 
 %ifnarch s390x
