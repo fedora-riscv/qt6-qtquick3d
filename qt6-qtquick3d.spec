@@ -129,6 +129,7 @@ popd
 %{_qt6_libdir}/libQt6Quick3DAssetUtils.so.6*
 %{_qt6_libdir}/libQt6Quick3DEffects.so.6*
 %{_qt6_libdir}/libQt6Quick3DHelpers.so.6*
+%{_qt6_libdir}/libQt6Quick3DHelpersImpl.so*
 %{_qt6_libdir}/libQt6Quick3DParticleEffects.so.6*
 %{_qt6_libdir}/libQt6Quick3DGlslParser.so.6*
 %dir %{_qt6_qmldir}/QtQuick3D/
@@ -152,15 +153,16 @@ popd
 %{_qt6_bindir}/shapegen
 %{_qt6_archdatadir}/mkspecs/modules/*.pri
 %{_qt6_libdir}/qt6/modules/*.json
-%{_qt6_includedir}/QtQuick3D/
-%{_qt6_includedir}/QtQuick3DAssetImport/
+%{_qt6_includedir}/QtQuick3D
+%{_qt6_includedir}/QtQuick3DAssetImport
 %{_qt6_includedir}/QtQuick3DIblBaker
 %{_qt6_includedir}/QtQuick3DParticles
-%{_qt6_includedir}/QtQuick3DRuntimeRender/
-%{_qt6_includedir}/QtQuick3DUtils/
-%{_qt6_includedir}/QtQuick3DAssetUtils/
-%{_qt6_includedir}/QtQuick3DHelpers/
-%{_qt6_includedir}/QtQuick3DGlslParser/
+%{_qt6_includedir}/QtQuick3DRuntimeRender
+%{_qt6_includedir}/QtQuick3DUtils
+%{_qt6_includedir}/QtQuick3DAssetUtils
+%{_qt6_includedir}/QtQuick3DHelpers
+%{_qt6_includedir}/QtQuick3DHelpersImpl
+%{_qt6_includedir}/QtQuick3DGlslParser
 %dir %{_qt6_libdir}/cmake/Qt6Quick3DIblBaker
 %{_qt6_libdir}/cmake/Qt6Quick3DIblBaker/*.cmake
 %dir %{_qt6_libdir}/cmake/Qt6Quick3DParticles
@@ -190,6 +192,8 @@ popd
 %{_qt6_libdir}/cmake/Qt6Quick3DEffects/*.cmake
 %dir %{_qt6_libdir}/cmake/Qt6Quick3DHelpers/
 %{_qt6_libdir}/cmake/Qt6Quick3DHelpers/*.cmake
+%dir %{_qt6_libdir}/cmake/Qt6Quick3DHelpersImpl/
+%{_qt6_libdir}/cmake/Qt6Quick3DHelpersImpl/*.cmake
 %dir %{_qt6_libdir}/cmake/Qt6Quick3DGlslParserPrivate
 %{_qt6_libdir}/cmake/Qt6Quick3DGlslParserPrivate/*.cmake
 %dir %{_qt6_libdir}/cmake/Qt6Quick3DParticleEffects
@@ -215,6 +219,8 @@ popd
 %{_qt6_libdir}/libQt6Quick3DEffects.so
 %{_qt6_libdir}/libQt6Quick3DHelpers.prl
 %{_qt6_libdir}/libQt6Quick3DHelpers.so
+%{_qt6_libdir}/libQt6Quick3DHelpersImpl.prl
+%{_qt6_libdir}/libQt6Quick3DHelpersImpl.so
 %{_qt6_libdir}/libQt6Quick3DGlslParser.prl
 %{_qt6_libdir}/libQt6Quick3DGlslParser.so
 %{_qt6_libdir}/libQt6Quick3DParticleEffects.prl
