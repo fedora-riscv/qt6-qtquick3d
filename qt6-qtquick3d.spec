@@ -86,8 +86,10 @@ CXXFLAGS="$CXXFLAGS -mno-avx"
 %cmake_qt6 \
 %ifarch s390x
   -DQT_BUILD_EXAMPLES=OFF
+  -DQT_INSTALL_EXAMPLES_SOURCES=OFF
 %else
-  -DQT_BUILD_EXAMPLES:BOOL=%{?examples:ON}%{!?examples:OFF}
+  -DQT_BUILD_EXAMPLES:BOOL=%{?examples:ON}%{!?examples:OFF} \
+  -DQT_INSTALL_EXAMPLES_SOURCES=%{?examples:ON}%{!?examples:OFF}
 %endif
 #   -DQT_FEATURE_system_assimp=ON
 
