@@ -11,7 +11,7 @@
 Summary: Qt6 - Quick3D Libraries and utilities
 Name:    qt6-%{qt_module}
 Version: 6.7.2
-Release: 2%{?dist}
+Release: 3%{?dist}
 
 License: LGPL-3.0-only OR GPL-3.0-only WITH Qt-GPL-exception-1.0
 Url:     http://www.qt.io
@@ -52,7 +52,6 @@ Requires: qt6-qtdeclarative-devel%{?_isa}
 %description devel
 %{summary}.
 
-%ifnarch s390x
 %if 0%{?examples}
 %package examples
 Summary: Programming examples for %{name}
@@ -60,7 +59,6 @@ Requires: %{name}%{?_isa} = %{version}-%{release}
 # BuildRequires: qt6-qtquick3d-devel >= %{version}
 %description examples
 %{summary}.
-%endif
 %endif
 
 %prep
@@ -84,12 +82,8 @@ CXXFLAGS="$CXXFLAGS -mno-avx"
 %define _lto_cflags %{nil}
 
 %cmake_qt6 \
-%ifarch s390x
-  -DQT_BUILD_EXAMPLES=OFF
-%else
   -DQT_BUILD_EXAMPLES:BOOL=%{?examples:ON}%{!?examples:OFF} \
   -DQT_INSTALL_EXAMPLES_SOURCES=%{?examples:ON}%{!?examples:OFF}
-%endif
 #   -DQT_FEATURE_system_assimp=ON
 
 %cmake_build
@@ -240,14 +234,15 @@ popd
 %{_qt6_libdir}/pkgconfig/*.pc
 
 
-%ifnarch s390x
 %if 0%{?examples}
 %files examples
 %{_qt6_examplesdir}/
 %endif
-%endif
 
 %changelog
+* Mon Aug 05 2024 Jan Grulich <jgrulich@redhat.com> - 6.7.2-3
+- Re-enable examples on s390x
+
 * Fri Jul 19 2024 Fedora Release Engineering <releng@fedoraproject.org> - 6.7.2-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_41_Mass_Rebuild
 
