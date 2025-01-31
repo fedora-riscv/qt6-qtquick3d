@@ -15,8 +15,8 @@
 
 Summary: Qt6 - Quick3D Libraries and utilities
 Name:    qt6-%{qt_module}
-Version: 6.8.1
-Release: 5%{?dist}
+Version: 6.8.2
+Release: 1%{?dist}
 
 License: LGPL-3.0-only OR GPL-3.0-only WITH Qt-GPL-exception-1.0
 Url:     http://www.qt.io
@@ -275,6 +275,9 @@ popd
 %endif
 
 %changelog
+* Fri Jan 31 2025 Jan Grulich <jgrulich@redhat.com> - 6.8.2-1
+- 6.8.2
+
 * Tue Jan 21 2025 Jan Grulich <jgrulich@redhat.com> - 6.8.1-5
 - Fix build against GCC 15 and unbundle assimp and openxr
 
