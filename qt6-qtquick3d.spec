@@ -29,7 +29,6 @@ Source0: https://download.qt.io/development_releases/qt/%{majmin}/%{qt_version}/
 Source0: https://download.qt.io/official_releases/qt/%{majmin}/%{version}/submodules/%{qt_module}-everywhere-src-%{version}.tar.xz
 %endif
 Patch0:  qtquick3d-fix-build-with-gcc11.patch
-Patch1:  qtquick3d-fix-build-with-gcc15.patch
 
 BuildRequires: cmake
 BuildRequires: gcc-c++
