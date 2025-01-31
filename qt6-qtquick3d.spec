@@ -42,12 +42,12 @@ BuildRequires: qt6-qtdeclarative-devel
 BuildRequires: qt6-qtdeclarative-static
 BuildRequires: qt6-qtquicktimeline-devel
 BuildRequires: qt6-qtshadertools-devel
-%if 0%{system_assimp}
+%if 0%{?system_assimp}
 BuildRequires: pkgconfig(assimp) >= 5.0.0
 %else
 Provides:      bundled(assimp)
 %endif
-%if 0%{system_openxr}
+%if 0%{?system_openxr}
 BuildRequires: openxr-devel
 %else
 Provides:      bundled(openxr)
@@ -206,7 +206,7 @@ popd
 %endif
 
 %dir %{_qt6_libdir}/cmake/Qt6Quick3D/
-%if !0%{system_openxr}
+%if !0%{?system_openxr}
 %{_qt6_libdir}/cmake/Qt6BundledOpenXR/*.cmake
 %dir %{_qt6_libdir}/cmake/Qt6BundledOpenXR/
 %endif
@@ -236,7 +236,7 @@ popd
 %ifarch x86_64 aarch64
 %{_qt6_libdir}/libQt6BundledEmbree.a
 %endif
-%if !0%{system_openxr}
+%if !0%{?system_openxr}
 %{_qt6_libdir}/libQt6BundledOpenXR.a
 %endif
 %{_qt6_libdir}/libQt6Quick3DXr.prl
