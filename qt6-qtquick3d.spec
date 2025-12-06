@@ -13,10 +13,18 @@
 %global system_openxr 1
 %endif
 
+%ifarch riscv64
+# The debuginfo failed to read on riscv64
+# Disable automatic creation of compressed debug packages (dwz/debugedit)
+# This prevents the Bad string pointer index error.
+%define debug_package %{nil}
+%define __debug_install_post %{nil}
+%endif
+
 Summary: Qt6 - Quick3D Libraries and utilities
 Name:    qt6-%{qt_module}
 Version: 6.10.1
-Release: 1%{?dist}
+Release: 1.rv64%{?dist}
 
 License: LGPL-3.0-only OR GPL-3.0-only WITH Qt-GPL-exception-1.0
 Url:     http://www.qt.io
@@ -299,6 +307,9 @@ popd
 %endif
 
 %changelog
+* Sat Dec 06 2025 Liu Yang <Yang.Liu.sn@gmail.com> - 6.10.1-1.rv64
+- Disable debuginfo packages for riscv64 while it caused built failed.
+
 * Thu Nov 20 2025 Jan Grulich <jgrulich@redhat.com> - 6.10.1-1
 - 6.10.1
 
